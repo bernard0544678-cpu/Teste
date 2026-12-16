@@ -1,0 +1,11 @@
+DIÁRIO DE DESENVOLVIMENTO — PORTFÓLIO DE BEATRIZ ROCHA ALONZO
+
+Registro de erro real encontrado no ambiente de execução:
+- Qual foi o erro:
+  Ao executar os testes de validação e montagem do pacote do projeto no ambiente Python local (Google Colab / sandbox), a importação direta da biblioteca PyMuPDF (`fitz`) falhou porque o pacote não estava instalado no ambiente de execução.
+- Qual foi sua causa:
+  A biblioteca `fitz` (PyMuPDF) não faz parte das dependências instaladas no contêiner atual, embora outras bibliotecas de processamento de imagens e arquivos (como `Pillow`, `pypdf` e `zipfile`) estejam disponíveis.
+- Como foi resolvido:
+  A rotina de preparação e validação de arquivos foi ajustada para utilizar exclusivamente `Pillow` (`PIL`) e `zipfile` no ambiente local, mantendo a estrutura de pastas `portfolio_alonso/` e preparando os arquivos web, banco SQL e PHP sem depender de `fitz`.
+- Qual foi o resultado após a correção:
+  Todas as imagens fornecidas foram convertidas e salvas nas pastas correspondentes (`imagens/perfil/` e `imagens/projetos/`), todos os arquivos do site (`index.html`, `tres-anos.html`, `projetos.html`, `carreira.html`, `contato.php`, `css/style.css`, `php/conexao.php`, `sql/solucao_alonso.sql`, `diario.txt` e `README.txt`) foram gerados sem falhas e o arquivo compactado `.ZIP` foi criado com sucesso dentro do limite de 19 MB.
